@@ -1,212 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Usha ❤️ Waruna</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg, #ffe0ed, #fff5fa);
-  color: #a02060;
-  min-height: 100vh;
-}
-
-.page {
-  display: none;
-  max-width: 600px;
-  margin: 30px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 10px 30px #f6b5d0;
-}
-
-#welcome {
-  display: block;
-}
-
-body:has(.page:target) #welcome {
-  display: none;
-}
-
-.page:target {
-  display: block;
-}
-
-h1 {
-  color: #ff3385;
-  font-size: 34px;
-}
-
-h2 {
-  color: #e83e83;
-}
-
-p {
-  font-size: 18px;
-  line-height: 1.8;
-}
-
-.anime {
-  width: 100%;
-  max-width: 350px;
-  border-radius: 25px;
-  box-shadow: 0 8px 25px #f5a3c6;
-  animation: float 3s ease-in-out infinite;
-}
-
-.button {
-  display: inline-block;
-  background: #ff4d94;
-  color: white;
-  padding: 16px 25px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 18px;
-  margin: 15px 5px;
-  cursor: pointer;
-}
-
-.button:hover {
-  background: #e63379;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anime {
-    animation: none;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<section id="welcome" class="page">
-
-<h1>Usha ❤️ Waruna</h1>
-
-<h2>A Special Surprise For You 💕</h2>
-
-<img class="anime"
-src="ミントカーテンの仲良しアニメペア.png"
-alt="Anime pair">
-
-<p>
-Hey Waruna! 🥹❤️
-<br><br>
-Someone made something special for you!
-<br><br>
-Can you guess who?
-<br><br>
-Of course, it's Usha! 🌸
 </p>
 
-<a href="#message" class="button">
-Open My Surprise 💌
-</a>
-
-</section>
-
-
-<section id="message" class="page">
-
-<h1>Hey Waruna! ❤️</h1>
-
-<img class="anime"
-src="カーテン前に佇むアニメ風コーデ姿.png"
-alt="Anime character">
-
-<h2>A Little Message From Usha 🌷</h2>
-
-<p>
-I made this little surprise just for you.
-<br><br>
-It's filled with love, smiles,
-and some special questions.
-<br><br>
-I hope it makes you happy! 💗
-</p>
-
-<a href="#questions" class="button">
-I'm Ready, Usha! 💕
-</a>
-
-</section>
-
-
-<section id="questions" class="page">
-
-<h1>Waruna's Special Questions 💌</h1>
-
-<h2>Are You Ready? ❤️</h2>
-
-<p>
-Hey Waruna!
-<br><br>
-I prepared some special questions for you.
-<br><br>
-Some are cute, some are funny,
-and some are romantic! 💕
-<br><br>
-Please answer honestly!
-</p>
-
-<a
-href="https://forms.gle/m7mYNWWAUwUgpZdN6"
-target="_blank"
-rel="noopener noreferrer"
-class="button">
-Start My Questions ❤️
-</a>
-
-<br>
-
-<a href="#final" class="button">
-One More Surprise 🌸
-</a>
-
-</section>
-
-
-<section id="final" class="page">
-
-<h1>Thank You, Waruna! 💗</h1>
-
-<h2>With Love, Usha 🌸</h2>
-
-<p>
-Thank you for visiting my little website!
-<br><br>
-You are special to me.
-<br><br>
-I hope I made you smile today! ❤️
-<br><br>
-Sending you lots of virtual flowers! 💐
-</p>
+</div>
 
 <a href="#welcome" class="button">
-See Again ❤️
+See My Surprise Again 💕
 </a>
 
 </section>
 
+
+</div>
+
+
+<!-- WEBSITE FOOTER -->
+
 <footer>
-<p>Made with ❤️ by Usha for Waruna</p>
+Made with ❤️ by Usha, especially for Waruna 🌸
 </footer>
+
+
+<!-- ================================= -->
+<!-- FLOATING HEARTS AND FLOWERS      -->
+<!-- ================================= -->
+
+<script>
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  const decorations = [
+    "❤️",
+    "💕",
+    "💗",
+    "🌸",
+    "🌷",
+    "✨"
+  ];
+
+  heart.className = "heart";
+
+  heart.textContent =
+    decorations[
+      Math.floor(Math.random() * decorations.length)
+    ];
+
+  heart.style.left =
+    Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  const duration = 5 + Math.random() * 5;
+
+  heart.style.animationDuration =
+    duration + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, duration * 1000 + 100);
+
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(createHeart, 900);
+}
+
+</script>
 
 </body>
 </html>
