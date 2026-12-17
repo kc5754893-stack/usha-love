@@ -13,30 +13,42 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: Arial, sans-serif;
   text-align: center;
-  color: #8b2352;
-  background: linear-gradient(135deg, #ffe1ed, #fff5fa, #e9d5ff);
-  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffe0ed, #fff5fa);
+  color: #a02060;
+  min-height: 100vh;
 }
 
-.container {
-  position: relative;
-  z-index: 1;
-  max-width: 650px;
+.page {
+  display: none;
+  max-width: 600px;
   margin: 30px auto;
   padding: 25px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px #f6b5d0;
+}
+
+#welcome {
+  display: block;
+}
+
+body:has(.page:target) #welcome {
+  display: none;
+}
+
+.page:target {
+  display: block;
 }
 
 h1 {
-  font-size: 36px;
-  color: #e83e83;
-  animation: glow 2s infinite alternate;
+  color: #ff3385;
+  font-size: 34px;
 }
 
 h2 {
-  color: #d63384;
+  color: #e83e83;
 }
 
 p {
@@ -44,91 +56,38 @@ p {
   line-height: 1.8;
 }
 
-.card {
-  background: rgba(255,255,255,0.85);
-  border-radius: 25px;
-  padding: 25px;
-  margin: 25px 0;
-  box-shadow: 0 10px 30px rgba(200,50,120,0.15);
-}
-
 .anime {
   width: 100%;
   max-width: 350px;
-  height: auto;
   border-radius: 25px;
-  box-shadow: 0 8px 25px #e7a3c6;
+  box-shadow: 0 8px 25px #f5a3c6;
   animation: float 3s ease-in-out infinite;
 }
 
-button, .form-button {
+.button {
   display: inline-block;
-  background: linear-gradient(45deg, #ff4d94, #ff85b3);
+  background: #ff4d94;
   color: white;
-  padding: 16px 30px;
-  border: none;
+  padding: 16px 25px;
   border-radius: 30px;
-  font-size: 18px;
-  cursor: pointer;
-  margin: 15px 5px;
   text-decoration: none;
-  box-shadow: 0 5px 15px #f7a8c8;
+  font-size: 18px;
+  margin: 15px 5px;
+  cursor: pointer;
 }
 
-button:hover, .form-button:hover {
+.button:hover {
   background: #e63379;
-  transform: scale(1.05);
-}
-
-.hidden {
-  display: none;
-}
-
-.heart {
-  position: fixed;
-  top: -50px;
-  z-index: 0;
-  pointer-events: none;
-  animation: falling linear forwards;
-}
-
-@keyframes falling {
-  from {
-    transform: translateY(-50px) rotate(0deg);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
-}
-
-@keyframes glow {
-  from {
-    text-shadow: 0 0 5px #ff9ec4;
-  }
-  to {
-    text-shadow: 0 0 20px #ff4d94;
-  }
-}
-
-footer {
-  padding: 30px;
-  font-size: 15px;
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
+  .anime {
+    animation: none;
   }
 }
 </style>
@@ -136,137 +95,118 @@ footer {
 
 <body>
 
-<div class="container">
+<section id="welcome" class="page">
 
-  <!-- WELCOME PAGE -->
+<h1>Usha ❤️ Waruna</h1>
 
-  <section id="welcome" class="card">
+<h2>A Special Surprise For You 💕</h2>
 
-    <h1>Usha ❤️ Waruna</h1>
+<img class="anime"
+src="ミントカーテンの仲良しアニメペア.png"
+alt="Anime pair">
 
-    <h2>A Special Surprise For You 💕</h2>
+<p>
+Hey Waruna! 🥹❤️
+<br><br>
+Someone made something special for you!
+<br><br>
+Can you guess who?
+<br><br>
+Of course, it's Usha! 🌸
+</p>
 
-    <img
-      class="anime"
-      src="ミントカーテンの仲良しアニメペア.png"
-      alt="Our special anime picture"
-    >
+<a href="#message" class="button">
+Open My Surprise 💌
+</a>
 
-    <p>
-      Hey Waruna! 🥹❤️
-      <br><br>
-      Someone has made something special
-      just for you!
-      <br><br>
-      Can you guess who?
-      <br><br>
-      Of course, it's Usha! 🌸
-    </p>
-
-    <button onclick="showPage('message')">
-      Open My Surprise 💌
-    </button>
-
-  </section>
+</section>
 
 
-  <!-- SPECIAL MESSAGE -->
+<section id="message" class="page">
 
-  <section id="message" class="card hidden">
+<h1>Hey Waruna! ❤️</h1>
 
-    <h1>Hey Waruna! ❤️</h1>
+<img class="anime"
+src="カーテン前に佇むアニメ風コーデ姿.png"
+alt="Anime character">
 
-    <img
-      class="anime"
-      src="カーテン前に佇むアニメ風コーデ姿.png"
-      alt="Anime character prepared by Usha"
-    >
+<h2>A Little Message From Usha 🌷</h2>
 
-    <h2>A Little Message From Usha 🌷</h2>
+<p>
+I made this little surprise just for you.
+<br><br>
+It's filled with love, smiles,
+and some special questions.
+<br><br>
+I hope it makes you happy! 💗
+</p>
 
-    <p>
-      I wanted to make something different
-      and special for you.
-      <br><br>
-      So I made this little world
-      with love, flowers, and questions!
-      <br><br>
-      Every question has a little piece
-      of my heart. 💗
-      <br><br>
-      I hope this makes you smile!
-    </p>
+<a href="#questions" class="button">
+I'm Ready, Usha! 💕
+</a>
 
-    <button onclick="showPage('questions')">
-      I'm Ready, Usha! 💕
-       </button>
-  </section>
+</section>
 
-  <section id="questions" class="card hidden">
-    <h1>Waruna's Special Questions 💌</h1>
-    <p>Usha has something special to ask you! ❤️</p>
-    <p>Answer honestly, Waruna! 💕</p>
 
-    <a class="form-button"
-       href="https://forms.gle/m7mYNWWAUwUgpZdN6"
-       target="_blank"
-       rel="noopener noreferrer">
-       Start My Questions ❤️
-    </a>
+<section id="questions" class="page">
 
-    <br>
+<h1>Waruna's Special Questions 💌</h1>
 
-    <button onclick="showPage('final')">
-      One More Surprise 🌸
-    </button>
-  </section>
+<h2>Are You Ready? ❤️</h2>
 
-  <section id="final" class="card hidden">
-    <h1>Thank You, Waruna! ❤️</h1>
-    <p>Made with love by Usha 💕</p>
+<p>
+Hey Waruna!
+<br><br>
+I prepared some special questions for you.
+<br><br>
+Some are cute, some are funny,
+and some are romantic! 💕
+<br><br>
+Please answer honestly!
+</p>
 
-    <button onclick="showPage('welcome')">
-      See Again ❤️
-    </button>
-  </section>
+<a
+href="https://forms.gle/m7mYNWWAUwUgpZdN6"
+target="_blank"
+rel="noopener noreferrer"
+class="button">
+Start My Questions ❤️
+</a>
 
-</div>
+<br>
+
+<a href="#final" class="button">
+One More Surprise 🌸
+</a>
+
+</section>
+
+
+<section id="final" class="page">
+
+<h1>Thank You, Waruna! 💗</h1>
+
+<h2>With Love, Usha 🌸</h2>
+
+<p>
+Thank you for visiting my little website!
+<br><br>
+You are special to me.
+<br><br>
+I hope I made you smile today! ❤️
+<br><br>
+Sending you lots of virtual flowers! 💐
+</p>
+
+<a href="#welcome" class="button">
+See Again ❤️
+</a>
+
+</section>
 
 <footer>
-  Made with ❤️ by Usha for Waruna
+<p>Made with ❤️ by Usha for Waruna</p>
 </footer>
-
-<script>
-function showPage(pageId) {
-  document.querySelectorAll("section").forEach(section => {
-    section.classList.add("hidden");
-  });
-
-  document.getElementById(pageId).classList.remove("hidden");
-  window.scrollTo(0, 0);
-}
-
-function createHeart() {
-  const heart = document.createElement("div");
-  const decorations = ["❤️", "💕", "🌸", "💗"];
-
-  heart.className = "heart";
-  heart.textContent =
-    decorations[Math.floor(Math.random() * decorations.length)];
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = "25px";
-  heart.style.animationDuration = "7s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 7000);
-}
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(createHeart, 700);
-}
-</script>
 
 </body>
 </html>
