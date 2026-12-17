@@ -199,3 +199,74 @@ footer {
 
     <button onclick="showPage('questions')">
       I'm Ready, Usha! 💕
+       </button>
+  </section>
+
+  <section id="questions" class="card hidden">
+    <h1>Waruna's Special Questions 💌</h1>
+    <p>Usha has something special to ask you! ❤️</p>
+    <p>Answer honestly, Waruna! 💕</p>
+
+    <a class="form-button"
+       href="https://forms.gle/m7mYNWWAUwUgpZdN6"
+       target="_blank"
+       rel="noopener noreferrer">
+       Start My Questions ❤️
+    </a>
+
+    <br>
+
+    <button onclick="showPage('final')">
+      One More Surprise 🌸
+    </button>
+  </section>
+
+  <section id="final" class="card hidden">
+    <h1>Thank You, Waruna! ❤️</h1>
+    <p>Made with love by Usha 💕</p>
+
+    <button onclick="showPage('welcome')">
+      See Again ❤️
+    </button>
+  </section>
+
+</div>
+
+<footer>
+  Made with ❤️ by Usha for Waruna
+</footer>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(pageId).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  const decorations = ["❤️", "💕", "🌸", "💗"];
+
+  heart.className = "heart";
+  heart.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "25px";
+  heart.style.animationDuration = "7s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(createHeart, 700);
+}
+</script>
+
+</body>
+</html>
